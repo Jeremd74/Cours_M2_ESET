@@ -19,7 +19,7 @@ static void task1_Handler(void *pvParameters)
     for (;;)
     {
         GPIOA->ODR ^= (1U << 5);
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        vTaskDelay(pdMS_TO_TICKS(5));
 		printf("Hello\r\n");
     }
 }
@@ -30,7 +30,7 @@ static void task2_Handler(void *pvParameters)
 
     for (;;)
     {
-    		TIM2_ms(100);
+    		TIM2_ms(30);
 		printf("TEST\r\n");
     }
 }
@@ -41,6 +41,7 @@ int main(void)
 	USART2_Init();
 	TIM2_Init();
 
+	vTraceEnable(TRC_START);
 
 	xTaskCreate(task1_Handler, "Task1", 256, NULL, 2, &task1_Handle);
 	xTaskCreate(task2_Handler, "Task2", 256, NULL, 2, &task2_Handle);

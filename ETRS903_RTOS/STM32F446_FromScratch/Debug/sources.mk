@@ -27,4 +27,5 @@ Startup \
 ThirdParty/FreeRTOS \
 ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F \
 ThirdParty/FreeRTOS/portable/MemMang \
+ThirdParty/tracealyzer/Src \
 
