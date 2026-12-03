@@ -14,7 +14,7 @@ void TIMER_Init(void){
 
 void delay_us(uint32_t Time_us){
   uint32_t start = TIM2->CNT;
-  while ((TIM2->CNT - start) < Time_us);   /* gère le débordement du compteur */
+  while ((TIM2->CNT - start) < Time_us);
 }
 
 void delay_ms(uint32_t Time_ms){

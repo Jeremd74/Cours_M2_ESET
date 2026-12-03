@@ -3,13 +3,13 @@
 /*------------------Déclaration des fonctions------------------*/
 
 float DS18B20_GetTemperature(ONEWIRE_PINOUT* oneWire_Pinout) {
-    /* 1) Lancement de la conversion */
+    /* Lancement de la conversion */
     if(!ONEWIRE_Reset(oneWire_Pinout)) return DS18B20_ERROR_TEMP;
     ONEWIRE_WriteByte(oneWire_Pinout, DS18B20_CMD_SKIP_ROM);
     ONEWIRE_WriteByte(oneWire_Pinout, DS18B20_CMD_CONVERT_T);
     delay_ms(750);                      /* temps de conversion max en 12 bits */
 
-    /* 2) Lecture du scratchpad */
+    /* Lecture du scratchpad */
     if(!ONEWIRE_Reset(oneWire_Pinout)) return DS18B20_ERROR_TEMP;
     ONEWIRE_WriteByte(oneWire_Pinout, DS18B20_CMD_SKIP_ROM);
     ONEWIRE_WriteByte(oneWire_Pinout, DS18B20_CMD_READ_SCRATCHPAD);
