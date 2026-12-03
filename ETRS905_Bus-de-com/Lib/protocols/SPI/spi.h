@@ -1,33 +1,26 @@
+#ifndef __spi_h__
 #define __spi_h__
-#ifdef __spi_h__
 
 /*------------------Include des librairies------------------*/
-#include "gpio.h"
-#include "timer.h"
+#include "spi_wrapper.h"   /* accès au matériel uniquement via le wrapper */
 #include <stdint.h>
-
-/*------------------Définition des structures------------------*/
-
 
 /*------------------Définition des fonctions------------------*/
 
 /**
- * @brief 
- * 
- * @param spiData 
- * @return uint8_t 
+ * @brief Envoie un octet et renvoie l'octet reçu en même temps (full duplex)
+ * @param spiData octet à envoyer
+ * @return octet reçu
  */
 uint8_t SPI1_transmitReceive(uint8_t spiData);
 
 /**
- * @brief 
- * 
+ * @brief Sélectionne l'esclave (SS à 0)
  */
 void SPI1_ResetSS(void);
 
 /**
- * @brief 
- * 
+ * @brief Désélectionne l'esclave (SS à 1)
  */
 void SPI1_SetSS(void);
 

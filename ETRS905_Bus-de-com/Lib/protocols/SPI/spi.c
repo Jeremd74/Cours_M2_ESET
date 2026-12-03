@@ -3,16 +3,16 @@
 /*------------------Déclaration des fonctions------------------*/
 
 uint8_t SPI1_transmitReceive(uint8_t spiData) {
-    SPI1->DR = spiData;
-    while((SPI1->SR) & SPI_SR_TXE == 0);
-    while((SPI1->SR) & SPI_SR_RXNE == 0);
-    return SPI1->SR;
+    while(!SPI_WRAP_IsTxEmpty());       /* registre d'émission libre */
+    SPI_WRAP_WriteData(spiData);
+    while(!SPI_WRAP_IsRxNotEmpty());    /* octet reçu (transfert terminé) */
+    return SPI_WRAP_ReadData();
 }
 
 void SPI1_ResetSS(void) {
-    GPIO_ResetPin(GPIOB, 6);
+    SPI_WRAP_SsLow();
 }
 
 void SPI1_SetSS(void) {
-    GPIO_SetPin(GPIOB, 6);
+    SPI_WRAP_SsHigh();
 }
