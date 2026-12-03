@@ -1,0 +1,5 @@
+C:/Users/Jerem/Documents/GitHub/Cours_M2_ESET/ETRS905_Bus-de-com/Lib/components/DS18B20/ds18b20.c:5:7:DS18B20_GetTemperature	24	static
+C:/Users/Jerem/Documents/GitHub/Cours_M2_ESET/ETRS905_Bus-de-com/Lib/components/DS18B20/ds18b20.c:26:9:DS18B20_Crc8	24	static
+C:/Users/Jerem/Documents/GitHub/Cours_M2_ESET/ETRS905_Bus-de-com/Lib/components/DS18B20/ds18b20.c:41:9:DS18B20_ReadRom	32	static
+C:/Users/Jerem/Documents/GitHub/Cours_M2_ESET/ETRS905_Bus-de-com/Lib/components/DS18B20/ds18b20.c:56:16:DS18B20_Select	24	static
+C:/Users/Jerem/Documents/GitHub/Cours_M2_ESET/ETRS905_Bus-de-com/Lib/components/DS18B20/ds18b20.c:65:7:DS18B20_GetTemperatureAddr	40	static
